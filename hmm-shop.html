@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="HMM Shop — todos os nossos apps em um só lugar." />
+<link rel="icon" href="data:," />
+<title>HMM Shop — Todos os nossos apps em um só lugar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#05050f; --panel:rgba(16,16,38,.78); --text:#f4f4ff; --muted:#a7a7c9;
+    --cyan:#00e5ff; --pink:#ff2ea6; --violet:#8b5cff; --lime:#a6ff00; --amber:#ffb300; --green:#00e676;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Sora",system-ui,sans-serif; color:var(--text); background:var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  /* neon backdrop */
+  .bg{position:fixed; inset:0; z-index:-1; overflow:hidden; background:
+    radial-gradient(900px 500px at 15% -5%, rgba(139,92,255,.34), transparent 60%),
+    radial-gradient(800px 480px at 90% 0%, rgba(255,46,166,.26), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(0,229,255,.18), transparent 60%),
+    #05050f;}
+  .bg::before{content:""; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(140,140,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(140,140,255,.07) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);}
+  .orb{position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; animation:drift 14s ease-in-out infinite alternate}
+  .orb.a{width:340px;height:340px;background:#ff2ea6;top:-120px;left:-80px}
+  .orb.b{width:300px;height:300px;background:#00e5ff;top:10%;right:-110px;animation-delay:-6s}
+  @keyframes drift{from{transform:translateY(0) scale(1)}to{transform:translateY(60px) scale(1.12)}}
+  @media (prefers-reduced-motion:reduce){.orb{animation:none} html{scroll-behavior:auto} *{transition:none!important}}
+
+  .wrap{max-width:1160px; margin:0 auto; padding:0 20px}
+
+  /* hero */
+  header{padding:56px 0 8px; text-align:center}
+  .domain{display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px;
+    border:1px solid rgba(0,229,255,.45); color:#bffcff; font-size:13px; font-weight:600; letter-spacing:.14em;
+    background:rgba(0,229,255,.06); box-shadow:0 0 18px rgba(0,229,255,.25), inset 0 0 12px rgba(0,229,255,.08)}
+  .domain i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+  h1{font-family:"Unbounded",sans-serif; font-weight:900; line-height:1.02; margin:26px 0 0;
+    font-size:clamp(44px,9vw,92px); letter-spacing:.01em}
+  h1 .hmm{color:#fff; text-shadow:0 0 6px #fff,0 0 22px var(--cyan),0 0 48px var(--cyan),0 0 90px rgba(0,229,255,.7)}
+  h1 .shop{background:linear-gradient(92deg,var(--pink),#ff7a00,var(--amber));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 18px rgba(255,46,166,.65)) drop-shadow(0 0 44px rgba(255,122,0,.35))}
+  .tagline{margin:20px auto 0; max-width:560px; font-size:clamp(17px,2.6vw,21px); line-height:1.55; color:#d9d9f2}
+  .tagline strong{color:#fff}
+  .perks{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:28px 0 0; padding:0; list-style:none}
+  .perks li{padding:10px 18px; border-radius:999px; font-size:14px; font-weight:700; background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.16)}
+  .perks li:nth-child(1){color:#bffcff;border-color:rgba(0,229,255,.5);box-shadow:0 0 14px rgba(0,229,255,.22)}
+  .perks li:nth-child(2){color:#d6ffb0;border-color:rgba(166,255,0,.45);box-shadow:0 0 14px rgba(166,255,0,.18)}
+  .perks li:nth-child(3){color:#ffd7ef;border-color:rgba(255,46,166,.5);box-shadow:0 0 14px rgba(255,46,166,.22)}
+
+  /* grid */
+  main{padding:44px 0 10px}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  @media (max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.grid{grid-template-columns:1fr} header{padding-top:40px}}
+
+  .card{--c:var(--cyan); position:relative; display:flex; flex-direction:column; gap:0;
+    background:var(--panel); border-radius:22px; padding:26px 24px 24px;
+    border:1px solid color-mix(in srgb,var(--c) 55%,transparent);
+    box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 0 26px color-mix(in srgb,var(--c) 28%,transparent), inset 0 0 32px color-mix(in srgb,var(--c) 6%,transparent);
+    transition:transform .25s ease, box-shadow .25s ease}
+  .card:hover{transform:translateY(-5px);
+    box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 14px 44px color-mix(in srgb,var(--c) 38%,transparent), inset 0 0 32px color-mix(in srgb,var(--c) 9%,transparent)}
+  .card .top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+  .icon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:grid;place-items:center;color:var(--c);
+    background:color-mix(in srgb,var(--c) 12%,transparent);
+    border:1px solid color-mix(in srgb,var(--c) 60%,transparent);
+    box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent)}
+  .icon svg{width:28px;height:28px}
+  .cat{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--c);
+    padding:6px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);
+    background:color-mix(in srgb,var(--c) 8%,transparent); white-space:nowrap}
+  .card h2{font-family:"Unbounded",sans-serif;font-size:21px;font-weight:700;margin:18px 0 0;line-height:1.25;
+    text-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
+  .card p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.6;flex:1}
+  .price{margin:20px 0 0;display:flex;align-items:baseline;gap:6px}
+  .price b{font-size:30px;font-weight:800;color:#fff;text-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}
+  .price span{color:var(--muted);font-size:14px;font-weight:600}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+  .badges li{font-size:12.5px;font-weight:700;color:#eaffea;padding:6px 11px;border-radius:999px;
+    background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.45)}
+  .btn{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;
+    border-radius:14px;text-decoration:none;font-weight:800;font-size:16px;color:#07071a;
+    background:linear-gradient(92deg,var(--c),color-mix(in srgb,var(--c) 55%,#ffffff));
+    box-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent);
+    transition:filter .2s ease, transform .2s ease}
+  .btn:hover{filter:brightness(1.12)} .btn:active{transform:scale(.98)}
+  .btn:focus-visible,.wa:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .btn svg{width:18px;height:18px;flex:0 0 18px}
+
+  /* coming soon */
+  .soon{margin-top:22px;border-radius:22px;padding:34px 28px;text-align:center;position:relative;overflow:hidden;
+    border:1.5px dashed rgba(255,179,0,.65);background:rgba(255,179,0,.05);
+    box-shadow:inset 0 0 40px rgba(255,179,0,.07),0 0 26px rgba(255,179,0,.14)}
+  .soon .plus{font-family:"Unbounded",sans-serif;font-size:34px;color:var(--amber);text-shadow:0 0 20px rgba(255,179,0,.8);line-height:1}
+  .soon h2{font-family:"Unbounded",sans-serif;font-size:clamp(20px,3.4vw,27px);margin:14px 0 0;
+    color:#ffe9b0;text-shadow:0 0 18px rgba(255,179,0,.55)}
+  .soon p{margin:10px auto 0;max-width:520px;color:var(--muted);line-height:1.6;font-size:15px}
+
+  /* footer */
+  footer{padding:48px 0 54px;text-align:center}
+  footer .q{font-size:17px;color:#d9d9f2;margin:0 0 18px}
+  .wa{display:inline-flex;align-items:center;gap:11px;min-height:56px;padding:14px 30px;border-radius:999px;
+    background:linear-gradient(92deg,#00e676,#00c853);color:#04150b;font-weight:800;font-size:17px;text-decoration:none;
+    box-shadow:0 0 30px rgba(0,230,118,.55);transition:filter .2s ease,transform .2s ease}
+  .wa:hover{filter:brightness(1.1)} .wa:active{transform:scale(.98)}
+  .wa svg{width:24px;height:24px;flex:0 0 24px}
+  .copy{margin:30px 0 0;font-size:13px;color:#6f6f96;letter-spacing:.08em}
+  .copy b{color:#b9b9dd}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div></div>
+
+<div class="wrap">
+  <header>
+    <span class="domain"><i></i>HMMSHOP.CLICK</span>
+    <h1><span class="hmm">HMM</span> <span class="shop">SHOP</span></h1>
+    <p class="tagline"><strong>Todos os nossos apps em um só lugar.</strong><br>
+      Escolha o seu, teste grátis e comece hoje mesmo.</p>
+    <ul class="perks">
+      <li>6 apps para você</li>
+      <li>7 dias grátis</li>
+      <li>7 dias de garantia</li>
+    </ul>
+  </header>
+
+  <main>
+    <div class="grid">
+
+      <article class="card" style="--c:#00e5ff">
+        <div class="top">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg></div>
+          <span class="cat">Vendas</span>
+        </div>
+        <h2>ClienteCerto</h2>
+        <p>CRM simples para quem vende no WhatsApp: funil em Kanban, clientes, lembrete de retorno e mensagens com um toque.</p>
+        <div class="price"><b>R$ 29,90</b><span>/mês</span></div>
+        <ul class="badges"><li>7 dias grátis</li><li>7 dias de garantia</li></ul>
+        <a class="btn" href="https://clientecerto-clube-certo.lovable.app/" target="_blank" rel="noopener noreferrer">Conhecer o app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="card" style="--c:#ff2ea6">
+        <div class="top">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.9-8 10.9Z"/></svg></div>
+          <span class="cat">Família</span>
+        </div>
+        <h2>GuardaCerta</h2>
+        <p>App de coparentalidade para pais separados: calendário de guarda com troca de dia, despesas divididas, remédios, vacinas do SUS e chat.</p>
+        <div class="price"><b>R$ 29,90</b><span>/mês por família</span></div>
+        <ul class="badges"><li>7 dias grátis</li><li>7 dias de garantia</li></ul>
+        <a class="btn" href="https://guardacerta-trust-to-checkout.lovable.app/" target="_blank" rel="noopener noreferrer">Conhecer o app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="card" style="--c:#a6ff00">
+        <div class="top">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c0-1.6 1.4-1.8 1.4-3.2M13 7c0-1.6 1.4-1.8 1.4-3.2"/></svg></div>
+          <span class="cat">Renda extra</span>
+        </div>
+        <h2>MarmitaCerta</h2>
+        <p>Monte sua renda com marmitas fitness: cardápio da semana, lista de compras, custo e preço, pedidos e lucro.</p>
+        <div class="price"><b>R$ 29,90</b><span>/mês</span></div>
+        <ul class="badges"><li>7 dias grátis</li><li>7 dias de garantia</li></ul>
+        <a class="btn" href="https://marmitacerta-prato-perfeito.lovable.app/" target="_blank" rel="noopener noreferrer">Conhecer o app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="card" style="--c:#ffb300">
+        <div class="top">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4.2-2-8-2v14c3.8 0 6.2.5 8 2 1.8-1.5 4.2-2 8-2V4c-3.8 0-6.2.5-8 2Z"/><path d="M12 6v14"/></svg></div>
+          <span class="cat">Crianças</span>
+        </div>
+        <h2>Pequenos de Fé</h2>
+        <p>Uma história bíblica por dia para ler com seu filho, com quiz, medalhas e painel dos pais.</p>
+        <div class="price"><b>R$ 29,90</b><span>/mês</span></div>
+        <ul class="badges"><li>7 dias grátis</li><li>7 dias de garantia</li></ul>
+        <a class="btn" href="https://snap-to-page-plan.lovable.app/" target="_blank" rel="noopener noreferrer">Conhecer o app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="card" style="--c:#8b5cff">
+        <div class="top">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.5-1.6 6.5L12 17.6l4.6 2.4L15 13.5"/><path d="m12 6.2.9 1.9 2.1.3-1.5 1.5.35 2.1L12 11l-1.85 1 .35-2.1L9 8.4l2.1-.3Z" fill="currentColor" stroke="none"/></svg></div>
+          <span class="cat">Beleza</span>
+        </div>
+        <h2>FidelidadeCerta</h2>
+        <p>Cartão fidelidade digital para barbearias e salões: 1 carimbo por visita, prêmio na meta, clientes sumidos e lembrete no WhatsApp.</p>
+        <div class="price"><b>R$ 39,90</b><span>/mês</span></div>
+        <ul class="badges"><li>7 dias grátis</li><li>7 dias de garantia</li></ul>
+        <a class="btn" href="https://snap-to-sell-pages.lovable.app/" target="_blank" rel="noopener noreferrer">Conhecer o app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="card" style="--c:#00e676">
+        <div class="top">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="3"/></svg></div>
+          <span class="cat">Atendimento</span>
+        </div>
+        <h2>RespondeAí</h2>
+        <p>Atendente com IA para sua loja no WhatsApp: responde dúvidas, informa preço e horário e anota pedidos.</p>
+        <div class="price"><b>R$ 39,90</b><span>/mês</span></div>
+        <ul class="badges"><li>7 dias grátis</li><li>7 dias de garantia</li></ul>
+        <a class="btn" href="https://respondeai-conversation-club.lovable.app/" target="_blank" rel="noopener noreferrer">Conhecer o app
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+    </div>
+
+    <section class="soon" aria-label="Novos produtos em breve">
+      <div class="plus" aria-hidden="true">+</div>
+      <h2>Em breve, novos apps</h2>
+      <p>Estamos criando novos produtos para facilitar o seu dia a dia. Volte sempre — o próximo lançamento aparece aqui.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="q">Ficou alguma dúvida sobre os apps?</p>
+    <a class="wa" href="https://wa.me/5511936186563" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+      Falar no WhatsApp
+    </a>
+    <p class="copy"><b>HMM SHOP</b> · hmmshop.click</p>
+  </footer>
+</div>
+</body>
+</html>
